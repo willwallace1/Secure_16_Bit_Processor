@@ -25,3 +25,7 @@ First implementation of the C++ simulator. Created classes for the general purpo
 ### Commit 4
 **12/16/26**
 Continued implementation of the C++ simulator. New classes include status flags, stack pointer and link register.
+
+### Commit 5
+**12/16/26**
+Continued implementation of the C++ simulator. I implemented two new classes, instruction memory and data memory.

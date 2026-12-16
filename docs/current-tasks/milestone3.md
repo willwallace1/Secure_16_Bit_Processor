@@ -60,3 +60,29 @@ I implemented it using the following functions,
 - Read the link register
 - Set the link register
 - Reset the link register
+
+### Instruction Memory
+The class I implemented next is the instruction memory. 
+This memory has 3KiB of memory and stores 32-bit instruction words. 
+It uses big endian so my order was important.
+Similarly to the general purpose registers, I defined an array that stored bytes and made 3072 of these byte blocks.
+The functions I made are,
+- Constructor
+- Read byte
+- Read instructions (4-byte aligned with big endian)
+- Load byte
+- Load instruction (Again 4-byte aligned with big endian)
+- Inspect memory
+- Reset memory
+
+### Data Memory
+The next class I implemented is data memory. This memory is the memory that is stored and retrieved during execution.
+This class' implementation was very similar to the instruction memory just that the data words are 2-byte aligned instead of 4.
+The functions I implemented are,
+- Constructor
+- Read byte
+- Read word (2-byte aligned with big endian)
+- Write byte
+- Write word (2-byte aligned with big endian)
+- Inspect memory
+- Reset memory
