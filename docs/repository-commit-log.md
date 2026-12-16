@@ -17,3 +17,7 @@ Initial commit of the initialized repository and its structure. Also included th
 **12/15/26**
 Partial completion of design choices for processor design as well as instruction execution and memory architecture.
 Milestone 2 was concluded short and later decisions are going to be deferred until I actually face them.
+
+## Commit 3
+**12/16/26**
+First implementation of the C++ simulator. Created classes for the general purpose registers as well as the program counter.
