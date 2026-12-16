@@ -1,7 +1,7 @@
 # Milestone 1
 
 **Date:** 12/13/26
-**Status:** In-progress
+**Status:** Completed
 **Author:** William Wallace
 
 ## Repository Initialization
@@ -43,5 +43,5 @@ Secure-16-Bit-Processor/
 **Reasoning:** I chose this so that I control all distribution, modification, and commercial use of my original project materials
 
 ### Documentation
-For the initial repository I included two subfolders within docs. The completed deliverables folder will hold the completed and finalized milestone documents from the current tasks folder. 
+For the initial repository I included two subfolders within docs. The completed deliverables folder will hold the completed and finalized milestone documents from the current tasks folder.
 I began writing the README.md, which will be continuously updated as progress goes along.

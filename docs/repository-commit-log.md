@@ -12,3 +12,8 @@ The purpose of this document is to record the git commits to track progress as w
 ### Commit 1
 **12/13/26**
 Initial commit of the initialized repository and its structure. Also included the initial documentation. 
+
+## Commit 2
+**12/15/26**
+Partial completion of design choices for processor design as well as instruction execution and memory architecture.
+Milestone 2 was concluded short and later decisions are going to be deferred until I actually face them.

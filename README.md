@@ -23,7 +23,7 @@ I decided to take this project to investigate how digital hardware like this pro
 **HDL Simulator:** QuestaSim
 **C++/RTL Integration:** Verilator
 **Synthesis Software:** N/A
-**FPGA Device:** N/A
+**FPGA Device:** TBD
 **Version Control:** Git
 **Repository History:** GitHub
 **Documentation:** Markdown
