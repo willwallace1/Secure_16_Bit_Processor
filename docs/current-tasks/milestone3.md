@@ -23,3 +23,40 @@ It contains the following functions,
 - Set program counter
 - Increment program counter
 - Reset program counter
+
+### Status Flag Design
+The next class I designed is my status flags. It contains four flags in the form:
+- Bit 3, Negative
+- Bit 2, Zero
+- Bit 1, Carry
+- Bit 0, Overflow
+
+This class could have been made using many different implementations.
+I decided to use both four integers for the values of the four flags as well as an 8 bit unsigned value to hold each flag in the lower 4 bits.
+I refreshed the 8 bit value using a helper function refreshFlags().
+
+My public functions contained,
+- Constructor
+- Read flags
+- Set a single flag
+- Inspect and view all the flags in a single unsigned 8 bit value
+- Set all status flags at once
+- Reset all flags
+
+### Stack Pointer
+The next class I made is the stack pointer. This pointer stores the address of the top level of the memory stack.
+I used the following functions for my implementation,
+- Constructor
+- Read stack pointer
+- Set the stack pointer
+- Increment the stack pointer (Increments by 2)
+- Decrement the stack pointer (Decrements by 2)
+- Reset the stack pointer
+
+### Link Register
+The next class I implemented is the link register. This is the register that holds the return address to jump back to.
+I implemented it using the following functions,
+- Constructor
+- Read the link register
+- Set the link register
+- Reset the link register
