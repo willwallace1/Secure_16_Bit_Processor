@@ -19,4 +19,4 @@ class DataMemory{
     void resetMemory();
 };
 
-#endif DATA_MEMORY_HPP
+#endif // DATA_MEMORY_HPP

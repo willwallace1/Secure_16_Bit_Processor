@@ -24,4 +24,4 @@ class StatusFlags {
 };
 
 
-#endif STATUS_FLAGS_HPP
+#endif // STATUS_FLAGS_HPP

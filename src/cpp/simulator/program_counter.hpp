@@ -16,4 +16,4 @@ class ProgramCounter {
     void resetPC();
 };
 
-#endif PROGRAM_COUNTER_HPP
+#endif // PROGRAM_COUNTER_HPP

@@ -86,3 +86,6 @@ The functions I implemented are,
 - Write word (2-byte aligned with big endian)
 - Inspect memory
 - Reset memory
+
+### Processor
+The final architectural class is the processor class. This combines all preceding classes into the processor design that can be used going forward.

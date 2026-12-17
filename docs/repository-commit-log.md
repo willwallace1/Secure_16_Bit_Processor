@@ -29,3 +29,7 @@ Continued implementation of the C++ simulator. New classes include status flags,
 ### Commit 5
 **12/16/26**
 Continued implementation of the C++ simulator. I implemented two new classes, instruction memory and data memory.
+
+## Commit 6
+**12/17/26**
+Continued implementation of the C++ simulator. Implemented the processor class to take all of the existing architectural pieces together.

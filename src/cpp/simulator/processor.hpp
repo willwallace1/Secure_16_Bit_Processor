@@ -1,0 +1,35 @@
+#ifndef PROCESSOR_HPP
+#define PROCESSOR_HPP
+
+#include "data_memory.hpp"
+#include "instruction_memory.hpp"
+#include "link_register.hpp"
+#include "program_counter.hpp"
+#include "register.hpp"
+#include "stack_pointer.hpp"
+#include "status_flags.hpp"
+
+class Processor{
+    private:
+    DataMemory dataMemory;
+    InstructionMemory instructionMemory;
+    LinkRegister linkRegister;
+    ProgramCounter programCounter;
+    Register generalPurposeRegisters;
+    StackPointer stackPointer;
+    StatusFlags statusFlags;
+
+    public:
+    Processor();
+    DataMemory& getDataMemory();
+    InstructionMemory& getInstructionMemory();
+    LinkRegister& getLinkRegister();
+    ProgramCounter& getProgramCounter();
+    Register& getRegister();
+    StackPointer& getStackPointer();
+    StatusFlags& getStatusFlags();
+    void resetProcessor();
+    void clearProcessor();
+};
+
+#endif // PROCESSOR_HPP

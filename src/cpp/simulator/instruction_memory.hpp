@@ -19,4 +19,4 @@ class InstructionMemory{
     void resetMemory();
 };
 
-#endif INSTRUCTION_MEMORY_HPP
+#endif // INSTRUCTION_MEMORY_HPP

@@ -17,4 +17,4 @@ class Register {
     std::array <uint16_t, 16> inspectRegister() const;
 };
 
-#endif REGISTER_HPP
+#endif // REGISTER_HPP

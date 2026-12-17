@@ -15,4 +15,4 @@ class LinkRegister{
     void resetLinkReg();
 };
 
-#endif LINK_REGISTER_HPP
+#endif // LINK_REGISTER_HPP

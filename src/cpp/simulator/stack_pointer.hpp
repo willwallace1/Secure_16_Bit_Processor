@@ -18,4 +18,4 @@ class StackPointer{
 };
 
 
-#endif STACK_POINTER_HPP
+#endif // STACK_POINTER_HPP
