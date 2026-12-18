@@ -1,5 +1,8 @@
 {
     "cSpell.words": [
         "sysnthesizible"
-    ]
+    ],
+    "cmake.generator": "MinGW Makefiles",
+    "cmake.buildDirectory": "${workspaceFolder}/build",
+    "cmake.configureOnOpen": true
 }

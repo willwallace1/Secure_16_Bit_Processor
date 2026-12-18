@@ -33,3 +33,7 @@ Continued implementation of the C++ simulator. I implemented two new classes, in
 ## Commit 6
 **12/17/26**
 Continued implementation of the C++ simulator. Implemented the processor class to take all of the existing architectural pieces together.
+
+## Commit 7
+**12/18/26**
+Test files for the register and the program counter.
