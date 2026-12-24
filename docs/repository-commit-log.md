@@ -37,3 +37,7 @@ Continued implementation of the C++ simulator. Implemented the processor class t
 ## Commit 7
 **12/18/26**
 Test files for the register and the program counter.
+
+## Commit 8
+**12/24/26**
+A bit unorganized, completed the test files for the stack pointer, link register, and instruction memory. Moved all existing C++ files for the simulator into an architecture folder to add to the organization of the directory.

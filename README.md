@@ -88,7 +88,7 @@ This project is not licensed for general reuse, modification, redistribution, or
 See the [LICENSE](LICENSE) file for further information.
 
 ## AI Disclosure
-For this project, I do not intend to have any LLM such as ChatGPT, Claude, Gemini, etc, assist with the implementation of my code and items within the repository.
+For this project, I have not used any LLM such as ChatGPT, Claude, Gemini, etc, assist with the implementation of my code and items within the repository.
 
 AI use for the project may or will be used for the following reasons:
 1. Helping in the case I lack any conceptual or technical understanding that I have not learned or been exposed to.
