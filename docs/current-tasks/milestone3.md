@@ -105,3 +105,20 @@ My instruction decoder file contains an enum class, struct, and single function 
 The enum class defines the opcodes from hex to readable human text.
 The struct is the decode data that needs to be received and understood from the instruction machine code, the function's return will populate each of the struct's data.
 The function's main logic for the decoding is using R, I, J, and N type instruction flags to assign the correct instruction format with its opcode. From there it uses the instruction type to carry out the rest of the bit masking logic.
+
+### ALU
+The next stage of the C++ simulator is to create the ALU. The ALU will handle the computation of the following,
+- ADD
+- ADDI
+- SUB
+- SUBI
+- INC
+- DEC
+- AND
+- ANDI
+- OR
+- ORI
+- XOR
+- NOT
+- SHL
+- SHR

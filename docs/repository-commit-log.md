@@ -53,3 +53,7 @@ Merry Christmas. Created the first draft for my ISA documentation for my process
 ### Commit 11
 **12/25/26**
 Finalized the instruction decoder and its test file for the C++ simulator.
+
+### Commit 12
+**12/25/26**
+First 6 operations of the ALU are implemented within the executeALU function. Tests verify the computation and functionality of these operations.
