@@ -6,7 +6,9 @@
 
 ## C++ Processor Simulator
 
-### 16-bit Register Design
+### Architecture
+
+#### 16-bit Register Design
 The first class I designed is my register class. It implements all 16 general purpose registers.
 It contains the following functions,
 - Constructor
@@ -15,7 +17,7 @@ It contains the following functions,
 - Reset register
 - Inspect register displays the contents of all registers
 
-### Program Counter Design
+#### Program Counter Design
 The second class I designed is my program counter. It implements a 4-byte aligned program counter.
 It contains the following functions,
 - Constructor
@@ -24,7 +26,7 @@ It contains the following functions,
 - Increment program counter
 - Reset program counter
 
-### Status Flag Design
+#### Status Flag Design
 The next class I designed is my status flags. It contains four flags in the form:
 - Bit 3, Negative
 - Bit 2, Zero
@@ -43,7 +45,7 @@ My public functions contained,
 - Set all status flags at once
 - Reset all flags
 
-### Stack Pointer
+#### Stack Pointer
 The next class I made is the stack pointer. This pointer stores the address of the top level of the memory stack.
 I used the following functions for my implementation,
 - Constructor
@@ -53,7 +55,7 @@ I used the following functions for my implementation,
 - Decrement the stack pointer (Decrements by 2)
 - Reset the stack pointer
 
-### Link Register
+#### Link Register
 The next class I implemented is the link register. This is the register that holds the return address to jump back to.
 I implemented it using the following functions,
 - Constructor
@@ -61,7 +63,7 @@ I implemented it using the following functions,
 - Set the link register
 - Reset the link register
 
-### Instruction Memory
+#### Instruction Memory
 The class I implemented next is the instruction memory. 
 This memory has 3KiB of memory and stores 32-bit instruction words. 
 It uses big endian so my order was important.
@@ -75,7 +77,7 @@ The functions I made are,
 - Inspect memory
 - Reset memory
 
-### Data Memory
+#### Data Memory
 The next class I implemented is data memory. This memory is the memory that is stored and retrieved during execution.
 This class' implementation was very similar to the instruction memory just that the data words are 2-byte aligned instead of 4.
 The functions I implemented are,
@@ -87,5 +89,13 @@ The functions I implemented are,
 - Inspect memory
 - Reset memory
 
-### Processor
+#### Processor
 The final architectural class is the processor class. This combines all preceding classes into the processor design that can be used going forward.
+
+#### Testing
+All files and classes for the architectural stage of the simulator have been finalized, validating the implementation.
+
+### Instruction Decoder
+
+#### ISA
+I documented my defined instruction set architecture [here](../instruction-set-architecture.md)

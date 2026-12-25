@@ -17,20 +17,20 @@ Secure-16-Bit-Processor/
 -- src/
     -- cpp/
         -- simulator/
+            -- architecture/
+            -- decoder/
+            -- tests/
+                -- catch2/
+                -- test_main.cpp
         -- assembler/
     -- hardware/
         -- processor/
         -- security/
--- tests/
-    -- simulator/
-    -- assembler/
-    -- hardware/
-    -- security/
-    -- integration
 -- programs/
     -- assembly/
     -- machine-code/
 -- .gitignore
+-- CMakeLists.txt
 -- LICENSE
 -- README.md
 

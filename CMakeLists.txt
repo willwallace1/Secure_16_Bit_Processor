@@ -16,7 +16,7 @@ add_executable(simulator_tests
     src/cpp/simulator/architecture/instruction_memory.cpp
     src/cpp/simulator/architecture/data_memory.cpp
     src/cpp/simulator/architecture/processor.cpp
-    src/cpp/simulator/architecture/tests/test_main.cpp
+    src/cpp/simulator/tests/test_main.cpp
     src/cpp/simulator/architecture/tests/test_register.cpp
     src/cpp/simulator/architecture/tests/test_program_counter.cpp
     src/cpp/simulator/architecture/tests/test_status_flags.cpp
@@ -25,6 +25,10 @@ add_executable(simulator_tests
     src/cpp/simulator/architecture/tests/test_instruction_memory.cpp
     src/cpp/simulator/architecture/tests/test_data_memory.cpp
     src/cpp/simulator/architecture/tests/test_processor.cpp
+)
+
+target_include_directories(simulator_tests PRIVATE
+    src/cpp/simulator/tests
 )
 
 add_test(NAME simulator_tests COMMAND simulator_tests)

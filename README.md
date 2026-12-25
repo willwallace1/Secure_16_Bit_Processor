@@ -30,7 +30,7 @@ I decided to take this project to investigate how digital hardware like this pro
 **Command Line Environment:** PowerShell
 
 ## Repository Structure
-My current repository outline (which may be subject to change) follows this main outline:
+My current repository outline (which is subject to change) follows this main outline:
 
 Secure-16-Bit-Processor/
 -- docs/
@@ -40,20 +40,20 @@ Secure-16-Bit-Processor/
 -- src/
     -- cpp/
         -- simulator/
+            -- architecture/
+            -- decoder/
+            -- tests/
+                -- catch2/
+                -- test_main.cpp
         -- assembler/
     -- hardware/
         -- processor/
         -- security/
--- tests/
-    -- simulator/
-    -- assembler/
-    -- hardware/
-    -- security/
-    -- integration
 -- programs/
     -- assembly/
     -- machine-code/
 -- .gitignore
+-- CMakeLists.txt
 -- LICENSE
 -- README.md
 

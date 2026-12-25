@@ -2,7 +2,7 @@
 
 **Creation Date:** 12/13/26
 **Author:** William Wallace
-**Date of Last Commit:**
+**Date of Last Commit:** 12/24/26
 
 ## Purpose
 The purpose of this document is to record the git commits to track progress as well as track what happened when. All commits and pushes are tracked and must include the commit date, commit number, and a description of what the commit contributes.
@@ -45,3 +45,7 @@ A bit unorganized, completed the test files for the stack pointer, link register
 ## Commit 9
 **12/24/26**
 Finalized all tests for the architecture part of the simulator. All tests pass and my files are validated.
+
+## Commit 10
+**12/25/26**
+Merry Christmas. Created the first draft for my ISA documentation for my processor. I also created the skeleton for the instruction decoder for the C++ simulator.
