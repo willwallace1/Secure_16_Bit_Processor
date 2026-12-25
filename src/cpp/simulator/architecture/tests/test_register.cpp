@@ -1,7 +1,7 @@
 #include "catch2/catch.hpp"
 #include "../register.hpp"
 
-TEST_CASE("The register is able to store a value", "[register]") {
+TEST_CASE("The register is able to store a value") {
     Register reg;
 
     SECTION("Simple value") {

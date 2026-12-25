@@ -30,22 +30,26 @@ Continued implementation of the C++ simulator. New classes include status flags,
 **12/16/26**
 Continued implementation of the C++ simulator. I implemented two new classes, instruction memory and data memory.
 
-## Commit 6
+### Commit 6
 **12/17/26**
 Continued implementation of the C++ simulator. Implemented the processor class to take all of the existing architectural pieces together.
 
-## Commit 7
+### Commit 7
 **12/18/26**
 Test files for the register and the program counter.
 
-## Commit 8
+### Commit 8
 **12/24/26**
 A bit unorganized, completed the test files for the stack pointer, link register, and instruction memory. Moved all existing C++ files for the simulator into an architecture folder to add to the organization of the directory.
 
-## Commit 9
+### Commit 9
 **12/24/26**
 Finalized all tests for the architecture part of the simulator. All tests pass and my files are validated.
 
-## Commit 10
+### Commit 10
 **12/25/26**
 Merry Christmas. Created the first draft for my ISA documentation for my processor. I also created the skeleton for the instruction decoder for the C++ simulator.
+
+### Commit 11
+**12/25/26**
+Finalized the instruction decoder and its test file for the C++ simulator.
