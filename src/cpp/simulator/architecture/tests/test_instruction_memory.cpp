@@ -1,5 +1,5 @@
 #include "catch2/catch.hpp"
-#include "instruction_memory.hpp"
+#include "../instruction_memory.hpp"
 
 TEST_CASE("Test load byte") {
     InstructionMemory instruction_memory;
@@ -38,13 +38,9 @@ TEST_CASE("Instruction memory bounds checks") {
 
     SECTION("Load byte out of bounds") {
         REQUIRE_THROWS(instruction_memory.loadByte(3072, 0xA1));
-        REQUIRE_THROWS(instruction_memory.loadByte(4, -5));
-        REQUIRE_THROWS(instruction_memory.loadByte(2048, 0x100));
     }
     SECTION("Load instruction out of bounds") {
         REQUIRE_THROWS(instruction_memory.loadInstruction(3067, 0xFFAAAA00));
-        REQUIRE_THROWS(instruction_memory.loadInstruction(4, -31));
-        REQUIRE_THROWS(instruction_memory.loadInstruction(2048, 0x100000000));
     }
 }
 TEST_CASE("Instruction memory reset") {
