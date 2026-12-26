@@ -151,3 +151,157 @@ TEST_CASE("Test DEC ALU operation and flags") {
         REQUIRE(result.flags == 0b0001);
     }
 }
+TEST_CASE("Test AND ALU operation and flags") {
+    SECTION("Basic AND check") {
+        ALU result = executeALU(Opcode::AND, 0x1111, 0x1010);
+
+        REQUIRE(result.result == 0x1010);
+        REQUIRE(result.flags == 0b0000);
+    }
+    SECTION("Minimum AND check and zero flag") {
+        ALU result = executeALU(Opcode::AND, 0, 0);
+
+        REQUIRE(result.result == 0);
+        REQUIRE(result.flags == 0b0100);
+    }
+    SECTION("Large AND check and negative flag") {
+        ALU result = executeALU(Opcode::AND, 0x8FF0, 0xFF1E);
+
+        REQUIRE(result.result == 0x8F10);
+        REQUIRE(result.flags == 0b1000);
+    }
+}
+TEST_CASE("Test ANDI ALU operation and flags") {
+    SECTION("Basic ANDI check") {
+        ALU result = executeALU(Opcode::ANDI, 0x1111, 0x1010);
+
+        REQUIRE(result.result == 0x1010);
+        REQUIRE(result.flags == 0b0000);
+    }
+    SECTION("Minimum ANDI check and zero flag") {
+        ALU result = executeALU(Opcode::ANDI, 0, 0);
+
+        REQUIRE(result.result == 0);
+        REQUIRE(result.flags == 0b0100);
+    }
+    SECTION("Large ANDI check and negative flag") {
+        ALU result = executeALU(Opcode::ANDI, 0x8FF0, 0xFF1E);
+
+        REQUIRE(result.result == 0x8F10);
+        REQUIRE(result.flags == 0b1000);
+    }
+}
+TEST_CASE("Test OR ALU operation and flags") {
+    SECTION("Basic OR check") {
+        ALU result = executeALU(Opcode::OR, 0x1111, 0x1010);
+
+        REQUIRE(result.result == 0x1111);
+        REQUIRE(result.flags == 0b0000);
+    }
+    SECTION("Minimum OR check and zero flag") {
+        ALU result = executeALU(Opcode::OR, 0, 0);
+
+        REQUIRE(result.result == 0);
+        REQUIRE(result.flags == 0b0100);
+    }
+    SECTION("Maximum OR check and negative flag") {
+        ALU result = executeALU(Opcode::OR, 0x8000, 0xFFFF);
+
+        REQUIRE(result.result == 0xFFFF);
+        REQUIRE(result.flags == 0b1000);
+    }
+}
+TEST_CASE("Test ORI ALU operation and flags") {
+    SECTION("Basic ORI check") {
+        ALU result = executeALU(Opcode::ORI, 0x1111, 0x1010);
+
+        REQUIRE(result.result == 0x1111);
+        REQUIRE(result.flags == 0b0000);
+    }
+    SECTION("Minimum ORI check and zero flag") {
+        ALU result = executeALU(Opcode::ORI, 0, 0);
+
+        REQUIRE(result.result == 0);
+        REQUIRE(result.flags == 0b0100);
+    }
+    SECTION("Maximum ORI check and negative flag") {
+        ALU result = executeALU(Opcode::ORI, 0x8000, 0xFFFF);
+
+        REQUIRE(result.result == 0xFFFF);
+        REQUIRE(result.flags == 0b1000);
+    }
+}
+TEST_CASE("Test XOR ALU operation and flags") {
+    SECTION("Basic XOR check") {
+        ALU result = executeALU(Opcode::XOR, 0x1111, 0x1010);
+
+        REQUIRE(result.result == 0x0101);
+        REQUIRE(result.flags == 0b0000);
+    }
+    SECTION("Minimum XOR check and zero flag") {
+        ALU result = executeALU(Opcode::XOR, 0, 0);
+
+        REQUIRE(result.result == 0);
+        REQUIRE(result.flags == 0b0100);
+    }
+    SECTION("Large XOR check and negative flag") {
+        ALU result = executeALU(Opcode::XOR, 0xF1A5, 0x7E5A);
+
+        REQUIRE(result.result == 0x8FFF);
+        REQUIRE(result.flags == 0b1000);
+    }
+}
+TEST_CASE("Test NOT ALU operation and flags") {
+    SECTION("Basic NOT check") {
+        ALU result = executeALU(Opcode::NOT, 0x1111, 0);
+
+        REQUIRE(result.result == 0xEEEE);
+        REQUIRE(result.flags == 0b1000);
+    }
+    SECTION("Large NOT check and zero flag") {
+        ALU result = executeALU(Opcode::NOT, 0xFFFF, 0);
+
+        REQUIRE(result.result == 0);
+        REQUIRE(result.flags == 0b0100);
+    }
+}
+TEST_CASE("Test SHL ALU operation and flags") {
+    SECTION("Basic SHL check") {
+        ALU result = executeALU(Opcode::SHL, 0x0003, 2);
+
+        REQUIRE(result.result == 0x000C);
+        REQUIRE(result.flags == 0b0000);
+    }
+    SECTION("SHL check for negative flag") {
+        ALU result = executeALU(Opcode::SHL, 0x4001, 1);
+
+        REQUIRE(result.result == 0x8002);
+        REQUIRE(result.flags == 0b1000);
+    }
+    SECTION("SHL check for zero and carry flag") {
+        ALU result = executeALU(Opcode::SHL, 0x8000, 1);
+
+        REQUIRE(result.result == 0x0000);
+        REQUIRE(result.flags == 0b0110);
+    }
+    SECTION("Invalid SHL amount") {
+        REQUIRE_THROWS(executeALU(Opcode::SHL, 0x0111, 16));
+    }
+}
+TEST_CASE("Test SHR ALU operation and flags") {
+    SECTION("Basic SHR check") {
+        ALU result = executeALU(Opcode::SHR, 0x000C, 2);
+
+        REQUIRE(result.result == 0x0003);
+        REQUIRE(result.flags == 0b0000);
+    }
+    SECTION("SHR check for zero and carry flag") {
+        ALU result = executeALU(Opcode::SHR, 0x0002, 2);
+
+        REQUIRE(result.result == 0x0000);
+        REQUIRE(result.flags == 0b0110);
+    }
+    SECTION("Invalid SHR amount") {
+        REQUIRE_THROWS(executeALU(Opcode::SHR, 0x0111, 16));
+    }
+}

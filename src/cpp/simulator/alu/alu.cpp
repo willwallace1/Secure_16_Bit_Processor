@@ -73,6 +73,78 @@ ALU executeALU(Opcode op, uint16_t opa, uint16_t opb) {
             }
             break;
         }
+        case Opcode::AND :
+        case Opcode::ANDI : {
+            result.result = opa & opb;
+
+            n = ((result.result >> 15) & 1);
+            if ((result.result & 0xFFFF) == 0) {
+                z = 1;
+            }
+            break;
+        }
+        case Opcode::OR :
+        case Opcode::ORI : {
+            result.result = opa | opb;
+
+            n = ((result.result >> 15) & 1);
+            if ((result.result & 0xFFFF) == 0) {
+                z = 1;
+            }
+            break;
+        }
+        case Opcode::XOR : {
+            result.result = opa ^ opb;
+
+            n = ((result.result >> 15) & 1);
+            if ((result.result & 0xFFFF) == 0) {
+                z = 1;
+            }
+            break;
+        }
+        case Opcode::NOT : {
+            result.result = ~opa;
+
+            n = ((result.result >> 15) & 1);
+            if ((result.result & 0xFFFF) == 0) {
+                z = 1;
+            }
+            break;
+        }
+        case Opcode::SHL : {
+            if (opb > 15) {
+                throw std::invalid_argument("A shift value greater than 15 is not valid within the ISA");
+            }
+            else {
+                result.result = opa << opb;
+
+                n = ((result.result >> 15) & 1);
+                if ((result.result & 0xFFFF) == 0) {
+                    z = 1;
+                }
+                if (opb != 0) {
+                    c = (opa >> (16 - opb)) & 1;
+                }
+            }
+            break;
+        }
+        case Opcode::SHR : {
+            if (opb > 15) {
+                throw std::invalid_argument("A shift value greater than 15 is not valid within the ISA");
+            }
+            else {
+                result.result = opa >> opb;
+
+                n = ((result.result >> 15) & 1);
+                if ((result.result & 0xFFFF) == 0) {
+                    z = 1;
+                }
+                if (opb != 0) {
+                    c = (opa >> (opb - 1)) & 1;
+                }
+            }
+            break;
+        }
 
         default : {
             throw std::invalid_argument("Invalid ALU opcode, either opcode does not exist or does not require ALU operation");
