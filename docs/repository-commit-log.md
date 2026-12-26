@@ -61,3 +61,7 @@ First 6 operations of the ALU are implemented within the executeALU function. Te
 ### Commit 13
 **12/26/26**
 All operations of the ALU have been implemented into the executeALU function. Tests have validated the computation of these operations.
+
+### Commit 14
+**12/26/26**
+All R-type instructions are implemented into executeInstruction. The instruction validation is yet to run.

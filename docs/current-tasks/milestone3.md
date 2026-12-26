@@ -122,3 +122,6 @@ The next stage of the C++ simulator is to create the ALU. The ALU will handle th
 - NOT
 - SHL
 - SHR
+
+### Execution
+The execution stage goes back into the Processor class. I created a new function call "executeInstruction" which takes the decoded instructions from the instruction decoder and executes the operation across all of the architectural stage.

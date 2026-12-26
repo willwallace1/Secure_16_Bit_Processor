@@ -1,6 +1,8 @@
 #ifndef PROCESSOR_HPP
 #define PROCESSOR_HPP
 
+#include "../decoder/instruction_decoder.hpp"
+#include "../alu/alu.hpp"
 #include "data_memory.hpp"
 #include "instruction_memory.hpp"
 #include "link_register.hpp"
@@ -30,6 +32,7 @@ class Processor{
     StatusFlags& getStatusFlags();
     void resetProcessor();
     void clearProcessor();
+    void executeInstruction(const DecodedInstruction& decoded);
 };
 
 #endif // PROCESSOR_HPP
