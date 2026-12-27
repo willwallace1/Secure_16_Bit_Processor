@@ -81,7 +81,7 @@ void Processor::executeInstruction(const DecodedInstruction& decoded){
             break;
         }
         case Opcode::LDB : {
-            getRegister().writeRegister(decoded.rd, getDataMemory().readByte(static_cast<uint8_t>(getRegister().readRegister(decoded.rs1))));
+            getRegister().writeRegister(decoded.rd, getDataMemory().readByte(getRegister().readRegister(decoded.rs1)));
             break;
         }
         case Opcode::STB : {
@@ -89,7 +89,7 @@ void Processor::executeInstruction(const DecodedInstruction& decoded){
             break;
         }
         case Opcode::PUSH : {
-            if (getStackPointer().readStackPtr() > 1022) {
+            if (getStackPointer().readStackPtr() > 1024) {
                 throw std::overflow_error("Stack overflow");
             }
             else {

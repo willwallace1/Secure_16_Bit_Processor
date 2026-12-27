@@ -65,3 +65,7 @@ All operations of the ALU have been implemented into the executeALU function. Te
 ### Commit 14
 **12/26/26**
 All R-type instructions are implemented into executeInstruction. The instruction validation is yet to run.
+
+### Commit 15
+**12/26/26**
+All r-type instructions are implemented, tested, and validated in execution. Also fixed a minor size bug in the stack pointer.

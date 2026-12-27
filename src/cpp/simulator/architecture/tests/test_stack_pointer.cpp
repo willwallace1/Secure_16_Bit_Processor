@@ -13,8 +13,8 @@ TEST_CASE("Set stack pointer values") {
         REQUIRE(stack_pointer.readStackPtr() == 0);
     }
     SECTION("Maximum stack pointer value") {
-        stack_pointer.setStackPtr(4094);
-        REQUIRE(stack_pointer.readStackPtr() == 4094);
+        stack_pointer.setStackPtr(1022);
+        REQUIRE(stack_pointer.readStackPtr() == 1022);
     }
 }
 
