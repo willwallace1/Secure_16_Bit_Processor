@@ -20,6 +20,7 @@ class Processor{
     Register generalPurposeRegisters;
     StackPointer stackPointer;
     StatusFlags statusFlags;
+    // bool halt{false};
 
     public:
     Processor();

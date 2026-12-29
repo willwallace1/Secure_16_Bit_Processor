@@ -36,6 +36,15 @@ void Processor::clearProcessor() {
 }
 void Processor::executeInstruction(const DecodedInstruction& decoded){
     switch(decoded.op) {
+
+//==========================================================
+//
+//
+// R-Type Instructions
+//
+//
+//==========================================================
+
         case Opcode::ADD : 
         case Opcode::SUB :
         case Opcode::AND :
@@ -89,7 +98,7 @@ void Processor::executeInstruction(const DecodedInstruction& decoded){
             break;
         }
         case Opcode::PUSH : {
-            if (getStackPointer().readStackPtr() > 1024) {
+            if (getStackPointer().readStackPtr() > 1022) {
                 throw std::overflow_error("Stack overflow");
             }
             else {
@@ -106,6 +115,84 @@ void Processor::executeInstruction(const DecodedInstruction& decoded){
                 getRegister().writeRegister(decoded.rd, (getDataMemory().readWord((getStackPointer().readStackPtr() - 2))));
                 getStackPointer().decStackPtr();
             }
+            break;
+        }
+
+//==========================================================
+//
+//
+// I-Type Instructions
+//
+//
+//==========================================================
+
+        case Opcode::ADDI :
+        case Opcode::SUBI :
+        case Opcode::ANDI : 
+        case Opcode::ORI : 
+        case Opcode::SHL : 
+        case Opcode::SHR : {
+            ALU result = executeALU(decoded.op, getRegister().readRegister(decoded.rs1), decoded.immediate);
+
+            getRegister().writeRegister(decoded.rd, result.result);
+            getStatusFlags().setStatusFlags(result.flags);
+            break;
+        }
+        case Opcode::LDI : {
+            getRegister().writeRegister(decoded.rd, decoded.immediate);
+            break;
+        }
+
+//==========================================================
+//
+//
+// J-Type Instructions
+//
+//
+//==========================================================
+
+        case Opcode::JMP : {
+            getProgramCounter().setPC(decoded.jump_address);
+            break;
+        }
+        case Opcode::BEQ : {
+            if (getStatusFlags().readFlag('Z') == 1) {
+                getProgramCounter().setPC(decoded.jump_address);
+            }
+            break;
+        }
+        case Opcode::BNE : {
+            if (getStatusFlags().readFlag('Z') == 0) {
+                getProgramCounter().setPC(decoded.jump_address);
+            }
+            break;
+        }
+        case Opcode::BLT : {
+            if (getStatusFlags().readFlag('N') != getStatusFlags().readFlag('O')) {
+                getProgramCounter().setPC(decoded.jump_address);
+            }
+            break;
+        }
+        case Opcode::BGT : {
+            if ((getStatusFlags().readFlag('N') == getStatusFlags().readFlag('O')) && getStatusFlags().readFlag('Z') == 0) {
+                getProgramCounter().setPC(decoded.jump_address);
+            }
+            break;
+        }
+
+//==========================================================
+//
+//
+// N-Type Instructions
+//
+//
+//==========================================================
+
+        // case Opcode::HALT : {
+        //     halt = true;
+        //     break;
+        // }
+        case Opcode::NOP : {
             break;
         }
         default : {

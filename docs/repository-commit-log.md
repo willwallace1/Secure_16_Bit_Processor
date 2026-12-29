@@ -69,3 +69,7 @@ All R-type instructions are implemented into executeInstruction. The instruction
 ### Commit 15
 **12/26/26**
 All r-type instructions are implemented, tested, and validated in execution. Also fixed a minor size bug in the stack pointer.
+
+### Commit 16
+**12/29/26**
+All instructions but N-type are implemented, tested, and validated in execution.

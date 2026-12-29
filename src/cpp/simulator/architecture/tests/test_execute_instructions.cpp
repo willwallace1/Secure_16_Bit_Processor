@@ -215,6 +215,87 @@ TEST_CASE("Test POP instruction") {
 //
 //==========================================================
 
+TEST_CASE("Test ADDI instruction") {
+    Processor processor;
+    DecodedInstruction instruction = decode(0x01122222);
+
+    processor.getRegister().writeRegister(2, 0x1111);
+
+    processor.executeInstruction(instruction);
+
+    REQUIRE(processor.getRegister().readRegister(1) == 0x3333);
+    REQUIRE(processor.getRegister().readRegister(2) == 0x1111);
+    REQUIRE(processor.getStatusFlags().inspectFlags() == 0);
+}
+TEST_CASE("Test SUBI instruction") {
+    Processor processor;
+    DecodedInstruction instruction = decode(0x02122222);
+
+    processor.getRegister().writeRegister(2, 0x1111);
+
+    processor.executeInstruction(instruction);
+
+    REQUIRE(processor.getRegister().readRegister(1) == 0xEEEF);
+    REQUIRE(processor.getRegister().readRegister(2) == 0x1111);
+    REQUIRE(processor.getStatusFlags().inspectFlags() == 0b1010);
+}
+TEST_CASE("Test ANDI instruction") {
+    Processor processor;
+    DecodedInstruction instruction = decode(0x0312EFEF);
+
+    processor.getRegister().writeRegister(2, 0xFEFE);
+
+    processor.executeInstruction(instruction);
+
+    REQUIRE(processor.getRegister().readRegister(1) == 0xEEEE);
+    REQUIRE(processor.getRegister().readRegister(2) == 0xFEFE);
+    REQUIRE(processor.getStatusFlags().inspectFlags() == 0b1000);
+}
+TEST_CASE("Test ORI instruction") {
+    Processor processor;
+    DecodedInstruction instruction = decode(0x04120F0A);
+
+    processor.getRegister().writeRegister(2, 0xF0F1);
+
+    processor.executeInstruction(instruction);
+
+    REQUIRE(processor.getRegister().readRegister(1) == 0xFFFB);
+    REQUIRE(processor.getRegister().readRegister(2) == 0xF0F1);
+    REQUIRE(processor.getStatusFlags().inspectFlags() == 0b1000);
+}
+TEST_CASE("Test LDI instruction") {
+    Processor processor;
+    DecodedInstruction instruction = decode(0x501FFAFA);
+
+    processor.executeInstruction(instruction);
+
+    REQUIRE(processor.getRegister().readRegister(1) == 0xFAFA);
+}
+TEST_CASE("Test SHL instruction") {
+    Processor processor;
+    DecodedInstruction instruction = decode(0x31120002);
+
+    processor.getRegister().writeRegister(2, 0x0003);
+
+    processor.executeInstruction(instruction);
+
+    REQUIRE(processor.getRegister().readRegister(1) == 0x000C);
+    REQUIRE(processor.getRegister().readRegister(2) == 0x0003);
+    REQUIRE(processor.getStatusFlags().inspectFlags() == 0b0000);
+}
+TEST_CASE("Test SHR instruction") {
+    Processor processor;
+    DecodedInstruction instruction = decode(0x32120002);
+
+    processor.getRegister().writeRegister(2, 0x000C);
+
+    processor.executeInstruction(instruction);
+
+    REQUIRE(processor.getRegister().readRegister(1) == 0x0003);
+    REQUIRE(processor.getRegister().readRegister(2) == 0x000C);
+    REQUIRE(processor.getStatusFlags().inspectFlags() == 0b0000);
+}
+
 //==========================================================
 //
 //
@@ -222,3 +303,58 @@ TEST_CASE("Test POP instruction") {
 //
 //
 //==========================================================
+
+TEST_CASE("Test JMP instruction") {
+    Processor processor;
+    DecodedInstruction instruction = decode(0x40FFF1CC);
+
+    processor.getProgramCounter().setPC(0x00C);
+    
+    processor.executeInstruction(instruction);
+
+    REQUIRE(processor.getProgramCounter().readPC() == 0x1CC);
+}
+TEST_CASE("Test BEQ instruction") {
+    Processor processor;
+    DecodedInstruction instruction = decode(0x41FFF1CC);
+
+    processor.getProgramCounter().setPC(0x00C);
+    processor.getStatusFlags().setStatusFlags(0b0100);
+
+    processor.executeInstruction(instruction);
+
+    REQUIRE(processor.getProgramCounter().readPC() == 0x1CC);
+}
+TEST_CASE("Test BNE instruction") {
+    Processor processor;
+    DecodedInstruction instruction = decode(0x42FFF1CC);
+
+    processor.getProgramCounter().setPC(0x00C);
+    processor.getStatusFlags().setStatusFlags(0b0000);
+
+    processor.executeInstruction(instruction);
+
+    REQUIRE(processor.getProgramCounter().readPC() == 0x1CC);
+}
+TEST_CASE("Test BLT instruction") {
+    Processor processor;
+    DecodedInstruction instruction = decode(0x43FFF1CC);
+
+    processor.getProgramCounter().setPC(0x00C);
+    processor.getStatusFlags().setStatusFlags(0b1000);
+
+    processor.executeInstruction(instruction);
+
+    REQUIRE(processor.getProgramCounter().readPC() == 0x1CC);
+}
+TEST_CASE("Test BGT instruction") {
+    Processor processor;
+    DecodedInstruction instruction = decode(0x44FFF1CC);
+
+    processor.getProgramCounter().setPC(0x00C);
+    processor.getStatusFlags().setStatusFlags(0b1001);
+
+    processor.executeInstruction(instruction);
+
+    REQUIRE(processor.getProgramCounter().readPC() == 0x1CC);
+}
