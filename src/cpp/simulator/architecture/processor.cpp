@@ -34,7 +34,8 @@ void Processor::clearProcessor() {
     instructionMemory.resetMemory();
     dataMemory.resetMemory();
 }
-void Processor::executeInstruction(const DecodedInstruction& decoded){
+bool Processor::executeInstruction(const DecodedInstruction& decoded){
+    halt = false;
     switch(decoded.op) {
 
 //==========================================================
@@ -54,6 +55,7 @@ void Processor::executeInstruction(const DecodedInstruction& decoded){
 
             getRegister().writeRegister(decoded.rd, result.result);
             getStatusFlags().setStatusFlags(result.flags);
+            return false;
             break;
         }
         case Opcode::INC : {
@@ -61,6 +63,7 @@ void Processor::executeInstruction(const DecodedInstruction& decoded){
 
             getRegister().writeRegister(decoded.rd, result.result);
             getStatusFlags().setStatusFlags(result.flags);
+            return false;
             break;
         }
         case Opcode::DEC : {
@@ -68,6 +71,7 @@ void Processor::executeInstruction(const DecodedInstruction& decoded){
 
             getRegister().writeRegister(decoded.rd, result.result);
             getStatusFlags().setStatusFlags(result.flags);
+            return false;
             break;
         }
         case Opcode::NOT : {
@@ -75,26 +79,32 @@ void Processor::executeInstruction(const DecodedInstruction& decoded){
 
             getRegister().writeRegister(decoded.rd, result.result);
             getStatusFlags().setStatusFlags(result.flags);
+            return false;
             break;
         }
         case Opcode::MOV : {
             getRegister().writeRegister(decoded.rd, getRegister().readRegister(decoded.rs1));
+            return false;
             break;
         }
         case Opcode::LDW : {
             getRegister().writeRegister(decoded.rd, getDataMemory().readWord(getRegister().readRegister(decoded.rs1)));
+            return false;
             break;
         }
         case Opcode::STW : {
-            getDataMemory().writeWord(getRegister().readRegister(decoded.rs2), (getRegister().readRegister(decoded.rs1)))  ;
+            getDataMemory().writeWord(getRegister().readRegister(decoded.rs2), (getRegister().readRegister(decoded.rs1)));
+            return false;
             break;
         }
         case Opcode::LDB : {
             getRegister().writeRegister(decoded.rd, getDataMemory().readByte(getRegister().readRegister(decoded.rs1)));
+            return false;
             break;
         }
         case Opcode::STB : {
             getDataMemory().writeByte(getRegister().readRegister(decoded.rs2), (static_cast<uint8_t>(getRegister().readRegister(decoded.rs1))));
+            return false;
             break;
         }
         case Opcode::PUSH : {
@@ -105,6 +115,7 @@ void Processor::executeInstruction(const DecodedInstruction& decoded){
                 getDataMemory().writeWord((getStackPointer().readStackPtr()), (getRegister().readRegister(decoded.rs1)));
                 getStackPointer().incStackPtr();
             }
+            return false;
             break;
         }
         case Opcode::POP : {
@@ -115,6 +126,7 @@ void Processor::executeInstruction(const DecodedInstruction& decoded){
                 getRegister().writeRegister(decoded.rd, (getDataMemory().readWord((getStackPointer().readStackPtr() - 2))));
                 getStackPointer().decStackPtr();
             }
+            return false;
             break;
         }
 
@@ -136,10 +148,12 @@ void Processor::executeInstruction(const DecodedInstruction& decoded){
 
             getRegister().writeRegister(decoded.rd, result.result);
             getStatusFlags().setStatusFlags(result.flags);
+            return false;
             break;
         }
         case Opcode::LDI : {
             getRegister().writeRegister(decoded.rd, decoded.immediate);
+            return false;
             break;
         }
 
@@ -153,31 +167,36 @@ void Processor::executeInstruction(const DecodedInstruction& decoded){
 
         case Opcode::JMP : {
             getProgramCounter().setPC(decoded.jump_address);
+            return true;
             break;
         }
         case Opcode::BEQ : {
             if (getStatusFlags().readFlag('Z') == 1) {
                 getProgramCounter().setPC(decoded.jump_address);
+                return true;
             }
-            break;
+            return false;
         }
         case Opcode::BNE : {
             if (getStatusFlags().readFlag('Z') == 0) {
                 getProgramCounter().setPC(decoded.jump_address);
+                return true;
             }
-            break;
+            return false;
         }
         case Opcode::BLT : {
             if (getStatusFlags().readFlag('N') != getStatusFlags().readFlag('O')) {
                 getProgramCounter().setPC(decoded.jump_address);
+                return true;
             }
-            break;
+            return false;
         }
         case Opcode::BGT : {
             if ((getStatusFlags().readFlag('N') == getStatusFlags().readFlag('O')) && getStatusFlags().readFlag('Z') == 0) {
                 getProgramCounter().setPC(decoded.jump_address);
+                return true;
             }
-            break;
+            return false;
         }
 
 //==========================================================
@@ -188,15 +207,40 @@ void Processor::executeInstruction(const DecodedInstruction& decoded){
 //
 //==========================================================
 
-        // case Opcode::HALT : {
-        //     halt = true;
-        //     break;
-        // }
+        case Opcode::HALT : {
+            halt = true;
+            return false;
+            break;
+        }
         case Opcode::NOP : {
+            return false;
             break;
         }
         default : {
             throw std::invalid_argument("Opcode from the instruction code does not exist in the ISA");
+            return false;
         }
+    }
+}
+void Processor::singleStep() {
+    if(halt) {
+        return;
+    }
+    else {
+        uint32_t coded_instruction = getInstructionMemory().readInstruction(getProgramCounter().readPC());
+        DecodedInstruction instruction = decode(coded_instruction);
+
+        bool pc_update = executeInstruction(instruction);
+
+        if (pc_update == false && halt == false) {
+            getProgramCounter().incPC();
+        }
+    }
+}
+void Processor::run(uint32_t max_instructions) {
+    int num_instructions{0};
+    while (halt == false && num_instructions < max_instructions) {
+        singleStep();
+        num_instructions++;
     }
 }

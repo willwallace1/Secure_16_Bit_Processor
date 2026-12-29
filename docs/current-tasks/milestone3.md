@@ -125,3 +125,8 @@ The next stage of the C++ simulator is to create the ALU. The ALU will handle th
 
 ### Execution
 The execution stage goes back into the Processor class. I created a new function call "executeInstruction" which takes the decoded instructions from the instruction decoder and executes the operation across all of the architectural stage.
+
+### Instruction Fetch and Execution Cycle
+I added two simple functions to create the execution cycle. I also updated the existing execute function to account for PC updates. The function now returns a bool to track when the PC is manually changes (Like in J-type instructions). This allows me to easily increment the program counter at the end of the fetch and execution cycle.
+I created the singleStep function which only executes one cycle of an instruction's fetch, execution cycle.
+I also created the run function which uses the singleStep function with a while loop to execute until HALTED.

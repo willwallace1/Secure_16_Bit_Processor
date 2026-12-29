@@ -73,3 +73,7 @@ All r-type instructions are implemented, tested, and validated in execution. Als
 ### Commit 16
 **12/29/26**
 All instructions but N-type are implemented, tested, and validated in execution.
+
+### Commit 17
+**12/29/26**
+First initial fetch-execute cycle tests have passed.

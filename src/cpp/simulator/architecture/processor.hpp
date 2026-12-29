@@ -20,7 +20,7 @@ class Processor{
     Register generalPurposeRegisters;
     StackPointer stackPointer;
     StatusFlags statusFlags;
-    // bool halt{false};
+    bool halt{false};
 
     public:
     Processor();
@@ -33,7 +33,9 @@ class Processor{
     StatusFlags& getStatusFlags();
     void resetProcessor();
     void clearProcessor();
-    void executeInstruction(const DecodedInstruction& decoded);
+    bool executeInstruction(const DecodedInstruction& decoded);
+    void singleStep();
+    void run(uint32_t maxInstructions);
 };
 
 #endif // PROCESSOR_HPP

@@ -30,6 +30,7 @@ add_executable(simulator_tests
     src/cpp/simulator/decoder/tests/test_instruction_decoder.cpp
     src/cpp/simulator/alu/tests/test_alu.cpp
     src/cpp/simulator/architecture/tests/test_execute_instructions.cpp
+    src/cpp/simulator/architecture/tests/test_fetch_execute.cpp
 )
 
 target_include_directories(simulator_tests PRIVATE
